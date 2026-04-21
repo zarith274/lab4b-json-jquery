@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JSON Display</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+<h2>Book Information</h2>
+<div id="output"></div>
+
+<script>
+$(document).ready(function () {
+    $.getJSON("books.json", function (data) {
+
+        let result = "";
+
+        result += "<p><b>Title of first book:</b> " + data.books[0].title + "</p>";
+        result += "<p><b>Author of second book:</b> " + data.books[1].author + "</p>";
+        result += "<p><b>Genres of all books:</b></p><ul>";
+
+        for (let i = 0; i < data.books.length; i++) {
+            result += "<li>" + data.books[i].genres.join(", ") + "</li>";
+        }
+
+        result += "</ul>";
+
+        $("#output").html(result);
+
+        console.log("Title of first book: " + data.books[0].title);
+        console.log("Author of second book: " + data.books[1].author);
+
+        for (let i = 0; i < data.books.length; i++) {
+            console.log(data.books[i].genres.join(", "));
+        }
+
+    });
+});
+</script>
+
+</body>
+</html>
